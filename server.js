@@ -1,6 +1,8 @@
 const express = require("express");
 const dotenv = require("dotenv");
+// Route files 
 
+const bootcamps = require('./routes/bootcamps')
 // Load env
 
 dotenv.config({
@@ -9,31 +11,15 @@ dotenv.config({
 
 const app = express();
 
-app.get('/', (req, res) => {
-    // res.sendStatus(400)
-    // res.status(400).json({success: false})
-    res.status(200).json({success: true, name: "john doe"})
-});
+// app.get('/', (req, res) => {
+//     // res.sendStatus(400)
+//     // res.status(400).json({success: false})
+//     res.status(200).json({success: true, name: "john doe"})
+// });
 
-app.get('/api/v1/bootcamps', (req, res) => {
-    res.status(200).json({success: true, message: "get all bootcamps"})
-})
+//Mount routers
 
-app.get('/api/v1/bootcamps/:id', (req, res) => {
-    res.status(200).json({success: true, message:`get single bootcamp ${req.params.id}`})
-})
-
-app.post('/api/v1/bootcamps', (req, res) => {
-    res.status(200).json({success: true, message: "create new bootcamps"})
-})
-
-app.put('/api/v1/bootcamps/:id', (req, res) => {
-    res.status(200).json({success: true, message:`udpate bootcamp ${req.params.id}`})
-})
-
-app.delete('/api/v1/bootcamps/:id', (req, res) => {
-    res.status(200).json({success: true, message:`delete bootcamp ${req.params.id}`})
-})
+app.use('/api/v1/bootcamps', bootcamps)
 
 
 const PORT = process.env.PORT || 5000;
